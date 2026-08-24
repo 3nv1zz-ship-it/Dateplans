@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Date 💕</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        linear-gradient(135deg, #ffd6e7, #fff0f6, #e8d9ff);
+    color: #3d2533;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart {
+    position: fixed;
+    bottom: -60px;
+    font-size: 25px;
+    animation: floatHeart 8s linear infinite;
+    opacity: .55;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .6;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+#musicButton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    background: rgba(255,255,255,.9);
+    color: #3d2533;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#musicButton:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.hero-card {
+    width: 100%;
+    max-width: 850px;
+    padding: 60px 30px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(15px);
+    box-shadow:
+        0 20px 60px rgba(100,50,80,.2);
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem,8vw,5rem);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: auto;
+}
+
+.question {
+    font-size: clamp(1.5rem,4vw,2.5rem);
+    margin-top: 35px;
+    font-weight: bold;
+}
+
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.yes-btn {
+    background: #ff4f91;
+    color: white;
+    padding: 16px 40px;
+    border-radius: 50px;
+    box-shadow:
+        0 10px 25px rgba(255,79,145,.35);
+}
+
+.yes-btn:hover {
+    transform: scale(1.08);
+    background: #ff2f7c;
+}
+
+.no-btn {
+    background: white;
+    color: #777;
+    padding: 16px 40px;
+    border-radius: 50px;
+    position: relative;
+}
+
+/* =========================
+   PLANNER
+========================= */
+
+#planner {
+    display: none;
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #6b5260;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(240px,1fr));
+    gap: 20px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: rgba(255,255,255,.85);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow:
+        0 10px 30px rgba(100,50,80,.12);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+/* =========================
+   DATE IDEAS
+========================= */
+
+.idea-card {
+    cursor: pointer;
+    text-align: center;
+    border: 3px solid transparent;
+    transition: .25s;
+}
+
+.idea-card:hover {
+    transform: translateY(-5px);
+}
+
+.idea-card.selected {
+    border-color: #ff4f91;
+    background: #fff0f6;
+    transform: translateY(-5px);
+}
+
+.idea-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+.idea-card p {
+    line-height: 1.5;
+    color: #725d67;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #f1cbdc;
+    border-radius: 15px;
+    font-size: 1rem;
+    outline: none;
+    background: white;
+    color: #3d2533;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #ff4f91;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.save-area {
+    text-align: center;
+    margin: 45px 0;
+}
+
+.save-btn {
+    background: #7d4cff;
+    color: white;
+    padding: 18px 45px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+}
+
+.save-btn:hover {
+    transform: scale(1.05);
+    background: #6835eb;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+#result {
+    display: none;
+    padding: 80px 0;
+}
+
+.result-card {
+    background: white;
+    padding: 45px;
+    border-radius: 30px;
+    box-shadow:
+        0 20px 60px rgba(100,50,80,.2);
+    text-align: center;
+}
+
+.result-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.result-details {
+    display: grid;
+    gap: 15px;
+    text-align: left;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.detail {
+    background: #fff3f8;
+    padding: 18px;
+    border-radius: 15px;
+    word-wrap: break-word;
+}
+
+.detail strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* =========================
+   OWNER BUTTON
+========================= */
+
+.owner-btn {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 999;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    background: rgba(255,255,255,.8);
+    color: #555;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.owner-btn:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   OWNER PANEL
+========================= */
+
+.owner-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,.7);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.owner-box {
+    position: relative;
+    width: min(650px,100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.4);
+}
+
+.owner-box h2 {
+    margin-bottom: 10px;
+}
+
+.close-owner {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: #eee;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}
+
+#pinError {
+    color: #e63967;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.private-answer {
+    margin-top: 15px;
+    background: #fff3f8;
+    padding: 18px;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.private-answer strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 2000;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+    }
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #765d69;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px) {
+
+    .hero-card {
+        padding: 40px 20px;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .result-card {
+        padding: 30px 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .yes-btn,
+    .no-btn {
+        width: 200px;
+    }
+
+    #musicButton {
+        top: 10px;
+        right: 10px;
+        font-size: .85rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================
+     MUSIC
+===================================== -->
+
+<audio id="bgMusic" loop>
+
+    <!--
+    Put your music file in the same folder
+    as this HTML file and name it:
+
+    music.mp3
+    -->
+
+    <source src="music.mp3" type="audio/mpeg">
+
+</audio>
+
+
+<button id="musicButton" onclick="toggleMusic()">
+    🎵 Play Music
+</button>
+
+
+<!-- =====================================
+     FLOATING HEARTS
+===================================== -->
+
+<div class="heart" style="left:5%;animation-delay:0s;">❤️</div>
+<div class="heart" style="left:20%;animation-delay:2s;">💕</div>
+<div class="heart" style="left:40%;animation-delay:4s;">💗</div>
+<div class="heart" style="left:65%;animation-delay:1s;">💖</div>
+<div class="heart" style="left:85%;animation-delay:3s;">❤️</div>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-card">
+
+    <div style="font-size:4rem;">
+        💌
+    </div>
+
+    <h1>
+        Hey You...
+    </h1>
+
+    <p>
+        I have a very important question to ask you.
+        And honestly, I've been thinking about this
+        for a while.
+    </p>
+
+    <div class="question">
+        Would you go on a date with me? 💕
+    </div>
+
+    <div class="buttons">
+
+        <button
+            class="yes-btn"
+            onclick="sayYes()">
+
+            YES 💕
+            
+        </button>
+
+        <button
+            class="no-btn"
+            id="noButton"
+            onmouseover="runAway()"
+            onclick="runAway()">
+
+            No 😭
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================
+     DATE PLANNER
+===================================== -->
+
+<section id="planner">
+
+<div class="container">
+
+<h2 class="section-title">
+    Let's Plan Our Date 💕
+</h2>
+
+<p class="section-subtitle">
+    Pick everything you want for our day together.
+</p>
+
+
+<!-- DATE IDEAS -->
+
+<h2 style="margin-bottom:20px;">
+    Choose Our Date 💭
+</h2>
+
+
+<div class="grid">
+
+
+<div
+class="card idea-card"
+onclick="selectIdea(this,'Movie Night 🎬')">
+
+<div class="idea-icon">
+    🎬
+</div>
+
+<h3>
+    Movie Date
+</h3>
+
+<p>
+    Pick a movie, get snacks,
+    get comfortable, and spend
+    the night together.
+</p>
+
+</div>
+
+
+<div
+class="card idea-card"
+onclick="selectIdea(this,'Sunset Date 🌅')">
+
+<div class="idea-icon">
+    🌅
+</div>
+
+<h3>
+    Sunset Date
+</h3>
+
+<p>
+    Find a beautiful spot,
+    watch the sunset, talk,
+    take pictures and enjoy
+    the moment.
+</p>
+
+</div>
+
+
+<div
+class="card idea-card"
+onclick="selectIdea(this,'Dinner Date 🍝')">
+
+<div class="idea-icon">
+    🍝
+</div>
+
+<h3>
+    Go Out To Eat
+</h3>
+
+<p>
+    Dress up, find somewhere
+    good to eat, and spend
+    the evening together.
+</p>
+
+</div>
+
+
+<div
+class="card idea-card"
+onclick="selectIdea(this,'Park & Memories 🌳')">
+
+<div class="idea-icon">
+    🌳
+</div>
+
+<h3>
+    Park & Memories
+</h3>
+
+<p>
+    Walk around, take pictures,
+    talk about everything and
+    make memories.
+</p>
+
+</div>
+
+
+<div
+class="card idea-card"
+onclick="selectIdea(this,'Adventure Date 🎢')">
+
+<div class="idea-icon">
+    🎢
+</div>
+
+<h3>
+    Adventure
+</h3>
+
+<p>
+    Go somewhere neither of
+    us has been before and
+    make a brand-new memory.
+</p>
+
+</div>
+
+
+<div
+class="card idea-card"
+onclick="selectIdea(this,'Stay-In Date 🏠')">
+
+<div class="idea-icon">
+    🏠
+</div>
+
+<h3>
+    Stay-In Date
+</h3>
+
+<p>
+    Order food, play games,
+    watch movies and just
+    enjoy being together.
+</p>
+
+</div>
+
+
+</div>
+
+
+<!-- CALENDAR -->
+
+<div
+class="card"
+style="margin-top:30px;">
+
+<h3>
+    📅 Pick Our Date
+</h3>
+
+<div class="form-group">
+
+<label for="date">
+    What day should we go?
+</label>
+
+<input
+    type="date"
+    id="date">
+
+</div>
+
+
+<div class="form-group">
+
+<label for="time">
+    🕐 What time?
+</label>
+
+<input
+    type="time"
+    id="time">
+
+</div>
+
+</div>
+
+
+<!-- OUTFIT -->
+
+<div
+class="card"
+style="margin-top:20px;">
+
+<h3>
+    👕 What Should We Wear?
+</h3>
+
+<div class="form-group">
+
+<label for="outfit">
+    Pick an outfit vibe
+</label>
+
+<select id="outfit">
+
+<option>
+    Casual & Comfy 👕
+</option>
+
+<option>
+    Matching Outfits 🧸
+</option>
+
+<option>
+    Dressy & Fancy ✨
+</option>
+
+<option>
+    Our Favorite Colors 🎨
+</option>
+
+<option>
+    Surprise Me 👀
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<!-- GIFTS -->
+
+<div
+class="card"
+style="margin-top:20px;">
+
+<h3>
+    🎁 Little Gifts
+</h3>
+
+<div class="form-group">
+
+<label for="gift">
+    What should we get each other?
+</label>
+
+<select id="gift">
+
+<option>
+    Handwritten Letters 💌
+</option>
+
+<option>
+    Small Matching Gifts 🧸
+</option>
+
+<option>
+    Favorite Snacks 🍫
+</option>
+
+<option>
+    Flowers 💐
+</option>
+
+<option>
+    Pictures Together 📸
+</option>
+
+<option>
+    Something Completely Random 😂
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<!-- MEMORY -->
+
+<div
+class="card"
+style="margin-top:20px;">
+
+<h3>
+    📸 Make A Memory
+</h3>
+
+<div class="form-group">
+
+<label for="memory">
+    What should we do to remember this day?
+</label>
+
+<select id="memory">
+
+<option>
+    Take Polaroid Pictures 📸
+</option>
+
+<option>
+    Make A Scrapbook Page 📖
+</option>
+
+<option>
+    Take A Picture At Sunset 🌅
+</option>
+
+<option>
+    Make A Playlist Together 🎵
+</option>
+
+<option>
+    Write A Letter To Open Later 💌
+</option>
+
+<option>
+    Just Take Lots Of Pictures ❤️
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<!-- MESSAGE -->
+
+<div
+class="card"
+style="margin-top:20px;">
+
+<h3>
+    💌 A Message For Me
+</h3>
+
+<div class="form-group">
+
+<label for="message">
+    Write something special
+</label>
+
+<textarea
+    id="message"
+    placeholder="Write something here...">
+</textarea>
+
+</div>
+
+</div>
+
+
+<!-- SAVE -->
+
+<div class="save-area">
+
+<button
+    class="save-btn"
+    onclick="saveDate()">
+
+    💕 Save Our Date
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================
+     RESULT
+===================================== -->
+
+<section id="result">
+
+<div class="container">
+
+<div class="result-card">
+
+<div style="font-size:5rem;">
+    💕
+</div>
+
+<h2>
+    IT'S A DATE!
+</h2>
+
+<p>
+    I can't wait to make memories
+    with you. 🥹❤️
+</p>
+
+
+<div class="result-details">
+
+
+<div class="detail">
+
+<strong>
+    📅 Date
+</strong>
+
+<span id="resultDate">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<strong>
+    🕐 Time
+</strong>
+
+<span id="resultTime">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<strong>
+    💭 Date Idea
+</strong>
+
+<span id="resultIdea">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<strong>
+    👕 What We're Wearing
+</strong>
+
+<span id="resultOutfit">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<strong>
+    🎁 Gift
+</strong>
+
+<span id="resultGift">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<strong>
+    📸 Our Memory
+</strong>
+
+<span id="resultMemory">
+</span>
+
+</div>
+
+
+<div class="detail">
+
+<strong>
+    💌 Message
+</strong>
+
+<span id="resultMessage">
+</span>
+
+</div>
+
+
+</div>
+
+
+<button
+class="yes-btn"
+onclick="window.print()">
+
+🖨️ Save / Print Our Date
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================
+     OWNER BUTTON
+===================================== -->
+
+<button
+class="owner-btn"
+onclick="openOwnerPanel()">
+
+🔒 Owner
+
+</button>
+
+
+<!-- =====================================
+     PRIVATE OWNER PANEL
+===================================== -->
+
+<div
+id="ownerPanel"
+class="owner-panel">
+
+<div class="owner-box">
+
+<button
+class="close-owner"
+onclick="closeOwnerPanel()">
+
+✕
+
+</button>
+
+
+<h2>
+    🔒 Private Answers
+</h2>
+
+<p style="margin-bottom:20px;">
+    This section is for the owner only.
+</p>
+
+
+<div id="loginArea">
+
+<input
+    type="password"
+    id="ownerPin"
+    placeholder="Enter owner PIN"
+    style="margin-bottom:10px;">
+
+<button
+    class="save-btn"
+    onclick="checkOwnerPin()">
+
+    🔓 Unlock Answers
+
+</button>
+
+<p id="pinError"></p>
+
+</div>
+
+
+<div
+id="privateAnswers"
+style="display:none;">
+
+<hr style="margin:25px 0;">
+
+
+<div class="private-answer">
+
+<strong>
+    💕 Answer
+</strong>
+
+<span id="privateAnswer">
+</span>
+
+</div>
+
+
+<div class="private-answer">
+
+<strong>
+    📅 Date
+</strong>
+
+<span id="privateDate">
+</span>
+
+</div>
+
+
+<div class="private-answer">
+
+<strong>
+    🕐 Time
+</strong>
+
+<span id="privateTime">
+</span>
+
+</div>
+
+
+<div class="private-answer">
+
+<strong>
+    💭 Date Idea
+</strong>
+
+<span id="privateIdea">
+</span>
+
+</div>
+
+
+<div class="private-answer">
+
+<strong>
+    👕 Outfit
+</strong>
+
+<span id="privateOutfit">
+</span>
+
+</div>
+
+
+<div class="private-answer">
+
+<strong>
+    🎁 Gift
+</strong>
+
+<span id="privateGift">
+</span>
+
+</div>
+
+
+<div class="private-answer">
+
+<strong>
+    📸 Memory
+</strong>
+
+<span id="privateMemory">
+</span>
+
+</div>
+
+
+<div class="private-answer">
+
+<strong>
+    💌 Message
+</strong>
+
+<span id="privateMessage">
+</span>
+
+</div>
+
+
+<button
+class="yes-btn"
+style="margin-top:20px;"
+onclick="clearSavedAnswers()">
+
+🗑️ Clear Answers
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+Made with ❤️ just for you.
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+
+/* =========================
+   SETTINGS
+========================= */
+
+/*
+   CHANGE THIS TO YOUR SECRET PIN.
+*/
+
+const OWNER_PIN = "8291";
+
+
+let selectedIdea =
+    "Movie Night 🎬";
+
+
+/* =========================
+   MUSIC
+========================= */
+
+const music =
+    document.getElementById("bgMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play()
+            .then(() => {
+
+                musicButton.textContent =
+                    "⏸️ Pause Music";
+
+            })
+            .catch(() => {
+
+                alert(
+                    "Put your music.mp3 file in the same folder as index.html!"
+                );
+
+            });
+
+    } else {
+
+        music.pause();
+
+        musicButton.textContent =
+            "🎵 Play Music";
+
+    }
+
+}
+
+
+/* =========================
+   MINIMUM DATE
+========================= */
+
+const dateInput =
+    document.getElementById("date");
+
+const today =
+    new Date();
+
+const year =
+    today.getFullYear();
+
+const month =
+    String(today.getMonth() + 1)
+    .padStart(2,"0");
+
+const day =
+    String(today.getDate())
+    .padStart(2,"0");
+
+dateInput.min =
+    `${year}-${month}-${day}`;
+
+
+/* =========================
+   YES BUTTON
+========================= */
+
+function sayYes() {
+
+    /*
+       Save YES immediately.
+    */
+
+    const existing =
+        JSON.parse(
+            localStorage.getItem("ourDate") || "{}"
+        );
+
+    existing.answer =
+        "YES ❤️";
+
+    localStorage.setItem(
+        "ourDate",
+        JSON.stringify(existing)
+    );
+
+
+    /*
+       Try to start music.
+    */
+
+    music.play()
+        .then(() => {
+
+            musicButton.textContent =
+                "⏸️ Pause Music";
+
+        })
+        .catch(() => {
+
+            /*
+               Browser may block
+               automatic music.
+            */
+
+        });
+
+
+    /*
+       Show planner.
+    */
+
+    document.getElementById("planner")
+        .style.display = "block";
+
+
+    document.getElementById("planner")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+
+    createConfetti();
+
+}
+
+
+/* =========================
+   RUNAWAY NO
+========================= */
+
+function runAway() {
+
+    const button =
+        document.getElementById("noButton");
+
+
+    const padding = 20;
+
+
+    const maxX =
+        window.innerWidth -
+        button.offsetWidth -
+        padding;
+
+
+    const maxY =
+        window.innerHeight -
+        button.offsetHeight -
+        padding;
+
+
+    const randomX =
+        Math.random() * maxX;
+
+
+    const randomY =
+        Math.random() * maxY;
+
+
+    button.style.position =
+        "fixed";
+
+
+    button.style.left =
+        Math.max(
+            padding,
+            randomX
+        ) + "px";
+
+
+    button.style.top =
+        Math.max(
+            padding,
+            randomY
+        ) + "px";
+
+}
+
+
+/* =========================
+   SELECT DATE IDEA
+========================= */
+
+function selectIdea(
+    element,
+    idea
+) {
+
+    document
+        .querySelectorAll(".idea-card")
+        .forEach(card => {
+
+            card.classList.remove(
+                "selected"
+            );
+
+        });
+
+
+    element.classList.add(
+        "selected"
+    );
+
+
+    selectedIdea =
+        idea;
+
+}
+
+
+/* =========================
+   SAVE DATE
+========================= */
+
+function saveDate() {
+
+    const date =
+        document.getElementById("date")
+        .value;
+
+
+    const time =
+        document.getElementById("time")
+        .value;
+
+
+    const outfit =
+        document.getElementById("outfit")
+        .value;
+
+
+    const gift =
+        document.getElementById("gift")
+        .value;
+
+
+    const memory =
+        document.getElementById("memory")
+        .value;
+
+
+    const message =
+        document.getElementById("message")
+        .value;
+
+
+    if (!date) {
+
+        alert(
+            "Pick a date first! 💕"
+        );
+
+        return;
+
+    }
+
+
+    const dateData = {
+
+        answer:"YES ❤️",
+
+        date:date,
+
+        time:time,
+
+        idea:selectedIdea,
+
+        outfit:outfit,
+
+        gift:gift,
+
+        memory:memory,
+
+        message:message
+
+    };
+
+
+    /*
+       Store answers locally.
+    */
+
+    localStorage.setItem(
+        "ourDate",
+        JSON.stringify(dateData)
+    );
+
+
+    /*
+       Format date.
+    */
+
+    const dateObject =
+        new Date(
+            date + "T00:00:00"
+        );
+
+
+    document.getElementById(
+        "resultDate"
+    ).textContent =
+        dateObject.toLocaleDateString(
+            undefined,
+            {
+                weekday:"long",
+                year:"numeric",
+                month:"long",
+                day:"numeric"
+            }
+        );
+
+
+    document.getElementById(
+        "resultTime"
+    ).textContent =
+        time ||
+        "Whenever we're together ❤️";
+
+
+    document.getElementById(
+        "resultIdea"
+    ).textContent =
+        selectedIdea;
+
+
+    document.getElementById(
+        "resultOutfit"
+    ).textContent =
+        outfit;
+
+
+    document.getElementById(
+        "resultGift"
+    ).textContent =
+        gift;
+
+
+    document.getElementById(
+        "resultMemory"
+    ).textContent =
+        memory;
+
+
+    document.getElementById(
+        "resultMessage"
+    ).textContent =
+        message ||
+        "Let's just enjoy every second together. ❤️";
+
+
+    /*
+       Show result.
+    */
+
+    document.getElementById(
+        "result"
+    ).style.display =
+        "block";
+
+
+    document.getElementById(
+        "result"
+    ).scrollIntoView({
+        behavior:"smooth"
+    });
+
+
+    createConfetti();
+
+}
+
+
+/* =========================
+   OWNER PANEL
+========================= */
+
+function openOwnerPanel() {
+
+    document.getElementById(
+        "ownerPanel"
+    ).style.display =
+        "flex";
+
+}
+
+
+function closeOwnerPanel() {
+
+    document.getElementById(
+        "ownerPanel"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "ownerPin"
+    ).value =
+        "";
+
+
+    document.getElementById(
+        "pinError"
+    ).textContent =
+        "";
+
+
+    document.getElementById(
+        "privateAnswers"
+    ).style.display =
+        "none";
+
+}
+
+
+/* =========================
+   CHECK PIN
+========================= */
+
+function checkOwnerPin() {
+
+    const enteredPin =
+        document.getElementById(
+            "ownerPin"
+        ).value;
+
+
+    if (enteredPin !== OWNER_PIN) {
+
+        document.getElementById(
+            "pinError"
+        ).textContent =
+            "❌ Wrong PIN.";
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "pinError"
+    ).textContent =
+        "";
+
+
+    const saved =
+        localStorage.getItem(
+            "ourDate"
+        );
+
+
+    if (!saved) {
+
+        document.getElementById(
+            "pinError"
+        ).textContent =
+            "No answers have been saved yet.";
+
+        return;
+
+    }
+
+
+    try {
+
+        const data =
+            JSON.parse(saved);
+
+
+        document.getElementById(
+            "privateAnswer"
+        ).textContent =
+            data.answer ||
+            "YES ❤️";
+
+
+        document.getElementById(
+            "privateDate"
+        ).textContent =
+            data.date ||
+            "Not selected";
+
+
+        document.getElementById(
+            "privateTime"
+        ).textContent =
+            data.time ||
+            "Not selected";
+
+
+        document.getElementById(
+            "privateIdea"
+        ).textContent =
+            data.idea ||
+            "Not selected";
+
+
+        document.getElementById(
+            "privateOutfit"
+        ).textContent =
+            data.outfit ||
+            "Not selected";
+
+
+        document.getElementById(
+            "privateGift"
+        ).textContent =
+            data.gift ||
+            "Not selected";
+
+
+        document.getElementById(
+            "privateMemory"
+        ).textContent =
+            data.memory ||
+            "Not selected";
+
+
+        document.getElementById(
+            "privateMessage"
+        ).textContent =
+            data.message ||
+            "No message.";
+
+
+        document.getElementById(
+            "privateAnswers"
+        ).style.display =
+            "block";
+
+
+    } catch(error) {
+
+        document.getElementById(
+            "pinError"
+        ).textContent =
+            "There was a problem reading the answers.";
+
+    }
+
+}
+
+
+/* =========================
+   CLEAR ANSWERS
+========================= */
+
+function clearSavedAnswers() {
+
+    const confirmDelete =
+        confirm(
+            "Are you sure you want to delete the saved answers?"
+        );
+
+
+    if (!confirmDelete) {
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "ourDate"
+    );
+
+
+    alert(
+        "Answers deleted."
+    );
+
+
+    closeOwnerPanel();
+
+}
+
+
+/* =========================
+   LOAD SAVED INFORMATION
+========================= */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        const saved =
+            localStorage.getItem(
+                "ourDate"
+            );
+
+
+        if (!saved) {
+
+            return;
+
+        }
+
+
+        try {
+
+            const data =
+                JSON.parse(saved);
+
+
+            document.getElementById(
+                "date"
+            ).value =
+                data.date || "";
+
+
+            document.getElementById(
+                "time"
+            ).value =
+                data.time || "";
+
+
+            document.getElementById(
+                "message"
+            ).value =
+                data.message || "";
+
+
+            selectedIdea =
+                data.idea ||
+                "Movie Night 🎬";
+
+
+        } catch(error) {
+
+            console.log(
+                "No saved date."
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+function createConfetti() {
+
+    const emojis = [
+
+        "❤️",
+        "💕",
+        "💖",
+        "💗",
+        "💘",
+        "✨",
+        "🌸",
+        "💝"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 80;
+        i++
+    ) {
+
+        const piece =
+            document.createElement(
+                "div"
+            );
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.textContent =
+            emojis[
+                Math.floor(
+                    Math.random() *
+                    emojis.length
+                )
+            ];
+
+
+        piece.style.left =
+            Math.random() *
+            100 +
+            "vw";
+
+
+        piece.style.animationDuration =
+            (
+                2 +
+                Math.random() * 3
+            ) +
+            "s";
+
+
+        piece.style.fontSize =
+            (
+                12 +
+                Math.random() * 20
+            ) +
+            "px";
+
+
+        document.body.appendChild(
+            piece
+        );
+
+
+        setTimeout(
+            () => {
+
+                piece.remove();
+
+            },
+            5000
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>
